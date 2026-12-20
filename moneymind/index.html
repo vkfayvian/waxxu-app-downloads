@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-device="desktop">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="referrer" content="no-referrer" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#FACC15" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MoneyMind" />
+<title>MoneyMind</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#f4f5f7;color:#111827;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{width:100%;max-width:440px;background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:26px 22px;box-shadow:0 10px 28px rgba(17,24,39,.07)}
+  header{text-align:center;margin-bottom:20px}
+  h1{margin:0 0 6px;font-size:22px;line-height:1.25;font-weight:700}
+  .meta{margin:0;font-size:13px;color:#4b5563}
+  #device-note{margin:10px auto 0;display:inline-block;padding:4px 10px;border-radius:999px;background:#f3f4f6;color:#374151;font-size:12px;font-weight:600}
+  .options{display:flex;flex-direction:column;gap:12px}
+  .option-card{border:1px solid #e5e7eb;border-radius:14px;padding:14px;background:#fafafa;transition:border-color .15s,background .15s}
+  .option-card.primary{order:-1;border:2px solid #FACC15;background:#f0fdf4}
+  .option-title{margin:0 0 4px;font-size:15px;font-weight:700;color:#111827;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .rec-tag{display:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FACC15;color:#fff}
+  .option-card.primary .rec-tag{display:inline-block}
+  .option-desc{margin:0 0 12px;font-size:12.5px;line-height:1.45;color:#4b5563}
+  .action-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:10px 18px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid #d1d5db;background:#fff;color:#111827;text-align:center}
+  .option-card.primary .action-btn{background:#FACC15;border-color:#FACC15;color:#fff}
+  .action-btn.disabled{opacity:.55;cursor:not-allowed}
+  .steps{margin:10px 0 0;padding-left:18px;font-size:12px;color:#374151;line-height:1.5;display:none}
+  html[data-device="ios"] #ios-steps,html[data-device="desktop"] #desktop-steps{display:block}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:#6b7280}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MoneyMind</h1>
+    <p class="meta">Version 1.0.0 (1)</p>
+    <p id="device-note">Choose your device option below</p>
+  </header>
+
+  <section class="options" aria-label="Download and install options">
+    <div id="card-apk" class="option-card">
+      <h2 class="option-title">
+        <span>Android APK</span>
+        <span class="rec-tag">Recommended</span>
+      </h2>
+      <p class="option-desc">Direct install file (moneymind.apk) for Android phones and tablets.</p>
+      <span id="btn-apk" class="action-btn disabled" aria-disabled="true">Android APK Coming Soon</span>
+    </div>
+
+    <div id="card-web" class="option-card primary">
+      <h2 class="option-title">
+        <span id="web-title">iPhone / Laptop Web App</span>
+        <span class="rec-tag">Recommended</span>
+      </h2>
+      <p class="option-desc">Works right away in your browser and installs to your home screen or desktop.</p>
+      <a id="btn-web" class="action-btn" href="./app/index.html">Open &amp; Add to Home Screen</a>
+      <ol id="ios-steps" class="steps">
+        <li>Open the Web App above in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> icon, then tap <strong>Add to Home Screen</strong>.</li>
+      </ol>
+      <ol id="desktop-steps" class="steps">
+        <li>Open the Web App above in Chrome, Edge, or Safari.</li>
+        <li>Click <strong>Install App</strong> (or <strong>Add to Dock</strong>) to use it like an app.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>No login required &middot; Always updated at this same link</footer>
+</main>
+<script>
+(function(){
+  var ua = (navigator.userAgent || '').toLowerCase();
+  var isAndroid = /android/.test(ua);
+  var isIos = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var device = isAndroid ? 'android' : (isIos ? 'ios' : 'desktop');
+  document.documentElement.setAttribute('data-device', device);
+
+  var cardApk = document.getElementById('card-apk');
+  var cardWeb = document.getElementById('card-web');
+  var note = document.getElementById('device-note');
+  var webTitle = document.getElementById('web-title');
+
+  var apkReady = false;
+  var webReady = true;
+
+  if (device === 'android') {
+    if (apkReady || !webReady) {
+      cardApk.classList.add('primary');
+      cardWeb.classList.remove('primary');
+      note.textContent = apkReady
+        ? 'Android detected — APK download is ready'
+        : 'Android detected — Choose an option below';
+    } else {
+      cardWeb.classList.add('primary');
+      cardApk.classList.remove('primary');
+      note.textContent = 'Android detected — Web App ready (APK coming soon)';
+    }
+    webTitle.textContent = 'Web App (No APK needed)';
+  } else if (device === 'ios') {
+    cardWeb.classList.add('primary');
+    cardApk.classList.remove('primary');
+    note.textContent = 'iPhone / iPad detected — Add to Home Screen';
+    webTitle.textContent = 'iPhone / iPad Web App';
+  } else {
+    cardWeb.classList.add('primary');
+    cardApk.classList.remove('primary');
+    note.textContent = 'Laptop / Desktop detected — Install Web App';
+    webTitle.textContent = 'Laptop / Desktop Web App';
+  }
+})();
+</script>
+</body>
+</html>
