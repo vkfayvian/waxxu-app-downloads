@@ -1,0 +1,23 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+
+# BEGIN APP: inventory-ims
+/inventory-ims/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/inventory-ims/app/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/inventory-ims/app/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+
+/inventory-ims/app/sw.js
+  Cache-Control: no-cache, must-revalidate
+
+/inventory-ims/inventory-ims.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="inventory-ims.apk"
+  Cache-Control: no-cache, must-revalidate
+# END APP: inventory-ims
