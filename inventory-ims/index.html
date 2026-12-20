@@ -48,7 +48,7 @@
         <span class="rec-tag">Recommended</span>
       </h2>
       <p class="option-desc">Direct install file (inventory-ims.apk) for Android phones and tablets.</p>
-      <span id="btn-apk" class="action-btn disabled" aria-disabled="true">Android APK Coming Soon</span>
+      <a id="btn-apk" class="action-btn" href="./inventory-ims.apk" download="inventory-ims.apk">Download Android APK</a>
     </div>
 
     <div id="card-web" class="option-card primary">
@@ -84,7 +84,7 @@
   var note = document.getElementById('device-note');
   var webTitle = document.getElementById('web-title');
 
-  var apkReady = false;
+  var apkReady = true;
   var webReady = true;
 
   if (device === 'android') {
