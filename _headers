@@ -40,3 +40,22 @@
   Content-Disposition: attachment; filename="moneymind.apk"
   Cache-Control: no-cache, must-revalidate
 # END APP: moneymind
+
+# BEGIN APP: 1-the-architectural-strategy
+/1-the-architectural-strategy/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/1-the-architectural-strategy/app/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/1-the-architectural-strategy/app/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+
+/1-the-architectural-strategy/app/sw.js
+  Cache-Control: no-cache, must-revalidate
+
+/1-the-architectural-strategy/1-the-architectural-strategy.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="1-the-architectural-strategy.apk"
+  Cache-Control: no-cache, must-revalidate
+# END APP: 1-the-architectural-strategy
