@@ -78,3 +78,22 @@
   Content-Disposition: attachment; filename="architectural-blueprint.apk"
   Cache-Control: no-cache, must-revalidate
 # END APP: architectural-blueprint
+
+# BEGIN APP: moneymind-move-beyond
+/moneymind-move-beyond/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/moneymind-move-beyond/app/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/moneymind-move-beyond/app/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+
+/moneymind-move-beyond/app/sw.js
+  Cache-Control: no-cache, must-revalidate
+
+/moneymind-move-beyond/moneymind-move-beyond.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="moneymind-move-beyond.apk"
+  Cache-Control: no-cache, must-revalidate
+# END APP: moneymind-move-beyond
